@@ -424,6 +424,13 @@ h2 {
     color: var(--muted);
 }
 
+/* Ferramentas numa linha pequena: o texto principal fala do resultado, a lista é só a conferência técnica. */
+.practice p.practice-tools {
+    margin: -0.5rem 0 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
 .practice-link {
     margin-top: auto;
     font-weight: 600;

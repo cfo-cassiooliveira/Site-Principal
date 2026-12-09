@@ -429,26 +429,30 @@
             <ul class="practices">
                 <li class="practice">
                     <p class="practice-label">Qualidade</p>
-                    <h3>Regras de qualidade que o código precisa cumprir</h3>
-                    <p>O SonarQube só aprova o código novo se ele não tiver problemas apontados, tiver pelo menos 80% de cobertura de testes, no máximo 3% de duplicação e todos os pontos sensíveis de segurança revisados. As regras estão escritas em código no repositório.</p>
+                    <h3>Regras de qualidade para todo código novo</h3>
+                    <p>O código novo é avaliado por regras fixas: sem problemas apontados, pelo menos 80% coberto por testes, no máximo 3% de repetição e questões de segurança revisadas. As regras estão escritas em código no repositório.</p>
+                    <p class="practice-tools">SonarQube&nbsp;· Quality Gate</p>
                     <a class="practice-link" href="https://github.com/cfo-cassiooliveira/sonarqube/blob/HEAD/provisioning/provision.sh">Ver as regras no repositório<span aria-hidden="true"> →</span></a>
                 </li>
                 <li class="practice">
                     <p class="practice-label">Testes</p>
-                    <h3>Testes que sobem a infraestrutura de verdade</h3>
-                    <p>Integração com Testcontainers (SQL Server, RabbitMQ e ClamAV) e com um Keycloak real, Playwright com axe em 3 dispositivos e um teste de ponta a ponta da importação com 5.000 linhas, que também varre os logs atrás de dados pessoais.</p>
+                    <h3>Testes que simulam o uso real</h3>
+                    <p>O sistema é testado com banco de dados, fila de mensagens, antivírus e login reais, em telas de celular, tablet e computador, incluindo testes de acessibilidade. Um dos testes importa 5.000 usuários de uma vez e confere que nenhum dado pessoal aparece nos registros do sistema.</p>
+                    <p class="practice-tools">Testcontainers&nbsp;· SQL Server&nbsp;· RabbitMQ&nbsp;· ClamAV&nbsp;· Keycloak&nbsp;· Playwright&nbsp;· axe</p>
                     <a class="practice-link" href="https://github.com/cfo-cassiooliveira/cadastro/tree/HEAD/e2e">Ver os testes de ponta a ponta<span aria-hidden="true"> →</span></a>
                 </li>
                 <li class="practice">
                     <p class="practice-label">Esteira</p>
-                    <h3>Pipeline em cada push e pull request</h3>
-                    <p>Varredura de segredos com gitleaks, Trivy em dependências e imagens, build com warnings tratados como erro, verificação de formatação, testes, lint e auditoria de pacotes.</p>
+                    <h3>Verificações automáticas a cada alteração</h3>
+                    <p>Cada alteração enviada ao repositório passa por verificações automáticas: busca de senhas e chaves expostas, falhas conhecidas em bibliotecas e imagens, compilação sem avisos, padrão de formatação e testes.</p>
+                    <p class="practice-tools">GitHub Actions&nbsp;· gitleaks&nbsp;· Trivy&nbsp;· .NET&nbsp;· Angular</p>
                     <a class="practice-link" href="https://github.com/cfo-cassiooliveira/cadastro/blob/HEAD/.github/workflows/ci.yml">Ver o pipeline<span aria-hidden="true"> →</span></a>
                 </li>
                 <li class="practice">
                     <p class="practice-label">Observabilidade</p>
-                    <h3>Logs sem dado pessoal</h3>
-                    <p>Graylog provisionado como código, com streams e alertas versionados, e Grafana lendo os mesmos logs. Os dados pessoais saem pseudonimizados na origem e ainda são mascarados na gravação, para investigar um titular sem guardar o dado em claro.</p>
+                    <h3>Registros do sistema sem dados pessoais</h3>
+                    <p>Os registros de funcionamento dos sistemas ficam centralizados, com alertas e painéis. Por conta da LGPD, dados como CPF, e-mail e telefone são protegidos antes de serem gravados, e ainda assim dá para investigar o caso de uma pessoa específica.</p>
+                    <p class="practice-tools">Graylog&nbsp;· Grafana&nbsp;· OpenSearch&nbsp;· HMAC</p>
                     <a class="practice-link" href="https://github.com/cfo-cassiooliveira/graylog">Ver a configuração<span aria-hidden="true"> →</span></a>
                 </li>
             </ul>

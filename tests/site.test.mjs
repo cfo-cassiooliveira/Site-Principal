@@ -223,6 +223,16 @@ describe('seo', () => {
 
 });
 
+describe('layout', () => {
+  const css = readFileSync(join(import.meta.dirname, '..', 'css', 'style.css'), 'utf-8');
+
+  // Regressão: `.job-body li + li` também atingia as etiquetas e empurrava todas, menos a primeira, para baixo.
+  it('jobBodyListSpacing_DoesNotReachTagChips', () => {
+    expect(css).not.toMatch(/\.job-body li \+ li/);
+    expect(css).toContain('.job-body ul:not(.tags) > li + li');
+  });
+});
+
 describe('como eu trabalho', () => {
   const page = new DOMParser().parseFromString(indexHtml, 'text/html');
 

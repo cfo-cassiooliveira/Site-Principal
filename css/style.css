@@ -496,7 +496,8 @@ h2 {
     margin-top: 0;
 }
 
-.job-body li + li {
+/* Fora das etiquetas: o espaço entre itens da lista não pode empurrar as etiquetas (.tags li) para baixo. */
+.job-body ul:not(.tags) > li + li {
     margin-top: 0.4rem;
 }
 
@@ -712,13 +713,6 @@ dd {
         text-align: center;
     }
 
-    .actions .button,
-    .save-contact {
-        display: block;
-        flex: 1 1 100%;
-        text-align: center;
-    }
-
     /* No celular não há como escanear a própria tela: fica só o botão "Salvar contato". */
     .contact-layout {
         grid-template-columns: 1fr;
@@ -787,6 +781,13 @@ dd {
 }
 
 @media (max-width: 520px) {
+    .actions .button,
+    .save-contact {
+        display: block;
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
     .contacts {
         grid-template-columns: 1fr;
     }

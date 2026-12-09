@@ -372,6 +372,22 @@ h2 {
     letter-spacing: -0.015em;
 }
 
+/* Perguntas frequentes: pergunta como subtítulo e resposta logo abaixo. */
+.faq h3 {
+    margin: 1.75rem 0 0.4rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.faq h3:first-child {
+    margin-top: 0;
+}
+
+.faq p {
+    margin: 0;
+    max-width: 68ch;
+}
+
 /* Linha do tempo: a ordem cronológica é a informação, por isso a linha vertical com marcos. */
 .timeline {
     list-style: none;

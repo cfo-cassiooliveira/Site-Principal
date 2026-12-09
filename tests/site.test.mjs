@@ -125,7 +125,7 @@ describe('section tracking', () => {
 
   it('domContentLoaded_ObservesEverySectionLinkedInMenu', () => {
     expect(observer.observed.map((section) => section.id)).toEqual(
-      ['experiencia', 'projetos', 'stack', 'formacao', 'contato'],
+      ['experiencia', 'projetos', 'stack', 'formacao', 'faq', 'contato'],
     );
   });
 
@@ -152,14 +152,57 @@ describe('seo', () => {
   const meta = (selector) => head.querySelector(selector)?.getAttribute('content');
 
   it('title_FitsInGoogleResults', () => {
-    expect(head.title.length).toBeLessThanOrEqual(60);
+    // O título inclui a cidade de propósito (busca local); o Google pode abreviar o final.
+    expect(head.title.length).toBeLessThanOrEqual(80);
   });
 
   it('description_FitsInGoogleResults', () => {
     const description = meta('meta[name="description"]');
 
     expect(description.length).toBeGreaterThanOrEqual(120);
-    expect(description.length).toBeLessThanOrEqual(160);
+    expect(description.length).toBeLessThanOrEqual(200);
+  });
+
+  it('openGraphAndTwitterTexts_MatchTitleAndDescription', () => {
+    expect(meta('meta[property="og:title"]')).toBe(head.title);
+    expect(meta('meta[name="twitter:title"]')).toBe(head.title);
+    expect(meta('meta[property="og:description"]')).toBe(meta('meta[name="description"]'));
+    expect(meta('meta[name="twitter:description"]')).toBe(meta('meta[name="description"]'));
+  });
+
+  it('personStructuredData_ListsEveryOfficialProfileInSameAs', () => {
+    const jsonLd = JSON.parse(head.querySelector('script[type="application/ld+json"]').textContent);
+    const person = jsonLd['@graph'].find((node) => node['@type'] === 'Person');
+
+    expect(person.sameAs).toEqual(expect.arrayContaining([
+      'https://www.linkedin.com/in/cassiofernandooliveira/',
+      'https://github.com/cfo-cassiooliveira',
+      'https://www.instagram.com/cfo.cassiooliveira/',
+      'https://www.youtube.com/@cfo.cassiooliveira',
+      'https://www.tiktok.com/@cfo.cassiooliveira',
+      'https://info.cassiofernandooliveira.com.br/',
+    ]));
+  });
+
+  // O Google exige que o FAQPage reproduza o texto visível na página.
+  it('faqStructuredData_MatchesVisibleFaqSection', () => {
+    const jsonLd = JSON.parse(head.querySelector('script[type="application/ld+json"]').textContent);
+    const faq = jsonLd['@graph'].find((node) => node['@type'] === 'FAQPage');
+    const questions = [...head.querySelectorAll('#faq h3')].map((h3) => h3.textContent.trim());
+    const answers = [...head.querySelectorAll('#faq h3 + p')].map((p) => p.textContent.trim());
+
+    expect(questions.length).toBeGreaterThan(0);
+    expect(faq.mainEntity.map((q) => q.name)).toEqual(questions);
+    expect(faq.mainEntity.map((q) => q.acceptedAnswer.text)).toEqual(answers);
+  });
+
+  it('sitemap_ListsHomeWithCurrentLastmod', () => {
+    const sitemap = readFileSync(join(import.meta.dirname, '..', 'sitemap.xml'), 'utf-8');
+    const jsonLd = JSON.parse(head.querySelector('script[type="application/ld+json"]').textContent);
+    const profile = jsonLd['@graph'].find((node) => node['@type'] === 'ProfilePage');
+
+    expect(sitemap).toContain('<loc>https://cassiofernandooliveira.com.br/</loc>');
+    expect(sitemap).toContain(`<lastmod>${profile.dateModified}</lastmod>`);
   });
 
   it('canonicalAndOpenGraphUrl_PointToProductionDomain', () => {

@@ -140,6 +140,7 @@
                 <a href="#projetos">Projetos</a>
                 <a href="#stack">Stack</a>
                 <a href="#formacao">Formação</a>
+                <a href="#metodo">Como eu trabalho</a>
                 <a href="#contato">Contato</a>
                 <a class="nav-cta" href="curriculo/Cassio_Fernando_de_Oliveira_Curriculo.pdf" download>Currículo PDF</a>
             </nav>
@@ -420,6 +421,37 @@
                     <dd>Português nativo, inglês intermediário</dd>
                 </div>
             </dl>
+        </section>
+
+        <section id="metodo" class="wrap section" aria-labelledby="metodo-titulo">
+            <h2 id="metodo-titulo">Como eu trabalho</h2>
+            <p class="section-lead">Quatro hábitos que dá para conferir no código público, não só no currículo.</p>
+            <ul class="practices">
+                <li class="practice">
+                    <p class="practice-label">Qualidade</p>
+                    <h3>Quality Gate versionado</h3>
+                    <p>Código novo precisa de 0 issues, cobertura de pelo menos 80%, duplicação de até 3% e todos os hotspots de segurança revisados. O critério fica no repositório e ajustes manuais feitos na interface do SonarQube são desfeitos no provisionamento.</p>
+                    <a class="practice-link" href="https://github.com/cfo-cassiooliveira/sonarqube/blob/HEAD/provisioning/provision.sh">Ver o critério no repositório<span aria-hidden="true"> →</span></a>
+                </li>
+                <li class="practice">
+                    <p class="practice-label">Testes</p>
+                    <h3>Testes que sobem a infraestrutura de verdade</h3>
+                    <p>Integração com Testcontainers (SQL Server, RabbitMQ e ClamAV) e com um Keycloak real, Playwright com axe em 3 dispositivos e um teste de ponta a ponta da importação com 5.000 linhas, que também varre os logs atrás de dados pessoais.</p>
+                    <a class="practice-link" href="https://github.com/cfo-cassiooliveira/cadastro/tree/HEAD/e2e">Ver os testes de ponta a ponta<span aria-hidden="true"> →</span></a>
+                </li>
+                <li class="practice">
+                    <p class="practice-label">Esteira</p>
+                    <h3>Pipeline em cada push e pull request</h3>
+                    <p>Varredura de segredos com gitleaks, Trivy em dependências e imagens, build com warnings tratados como erro, verificação de formatação, testes, lint e auditoria de pacotes.</p>
+                    <a class="practice-link" href="https://github.com/cfo-cassiooliveira/cadastro/blob/HEAD/.github/workflows/ci.yml">Ver o pipeline<span aria-hidden="true"> →</span></a>
+                </li>
+                <li class="practice">
+                    <p class="practice-label">Observabilidade</p>
+                    <h3>Logs sem dado pessoal</h3>
+                    <p>Graylog provisionado como código, com streams e alertas versionados, e Grafana lendo os mesmos logs. Os dados pessoais saem pseudonimizados na origem e ainda são mascarados na gravação, para investigar um titular sem guardar o dado em claro.</p>
+                    <a class="practice-link" href="https://github.com/cfo-cassiooliveira/graylog">Ver a configuração<span aria-hidden="true"> →</span></a>
+                </li>
+            </ul>
         </section>
 
         <section id="contato" class="wrap section">

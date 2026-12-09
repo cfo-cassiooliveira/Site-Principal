@@ -125,7 +125,7 @@ describe('section tracking', () => {
 
   it('domContentLoaded_ObservesEverySectionLinkedInMenu', () => {
     expect(observer.observed.map((section) => section.id)).toEqual(
-      ['experiencia', 'projetos', 'stack', 'formacao', 'contato'],
+      ['experiencia', 'projetos', 'stack', 'formacao', 'metodo', 'contato'],
     );
   });
 
@@ -221,6 +221,21 @@ describe('seo', () => {
     );
   });
 
+});
+
+describe('como eu trabalho', () => {
+  const page = new DOMParser().parseFromString(indexHtml, 'text/html');
+
+  // Cada prática precisa apontar para a prova no GitHub, senão vira adjetivo solto.
+  it('everyPractice_LinksToGitHubRepositoryOfOwner', () => {
+    const cards = [...page.querySelectorAll('#metodo .practice')];
+
+    expect(cards.length).toBeGreaterThanOrEqual(3);
+    for (const card of cards) {
+      expect(card.querySelector('h3')).not.toBeNull();
+      expect(card.querySelector('a.practice-link').href).toMatch(/^https:\/\/github\.com\/cfo-cassiooliveira\//);
+    }
+  });
 });
 
 describe('privacy and security', () => {

@@ -189,11 +189,23 @@ describe('seo', () => {
     const jsonLd = JSON.parse(head.querySelector('script[type="application/ld+json"]').textContent);
     const faq = jsonLd['@graph'].find((node) => node['@type'] === 'FAQPage');
     const questions = [...head.querySelectorAll('#faq h3')].map((h3) => h3.textContent.trim());
-    const answers = [...head.querySelectorAll('#faq h3 + p')].map((p) => p.textContent.trim());
+    const answers = [...head.querySelectorAll('#faq details > p')].map((p) => p.textContent.trim());
 
     expect(questions.length).toBeGreaterThan(0);
     expect(faq.mainEntity.map((q) => q.name)).toEqual(questions);
     expect(faq.mainEntity.map((q) => q.acceptedAnswer.text)).toEqual(answers);
+  });
+
+  // Acordeão: cada pergunta é um <details> fechado; a resposta só aparece ao clicar.
+  it('faqSection_RendersEachQuestionAsClosedAccordion', () => {
+    const items = [...head.querySelectorAll('#faq .faq > details')];
+
+    expect(items.length).toBe(5);
+    for (const item of items) {
+      expect(item.hasAttribute('open')).toBe(false);
+      expect(item.querySelector(':scope > summary > h3')).not.toBeNull();
+      expect(item.querySelector(':scope > p')).not.toBeNull();
+    }
   });
 
   it('sitemap_ListsHomeWithCurrentLastmod', () => {

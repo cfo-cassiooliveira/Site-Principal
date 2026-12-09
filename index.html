@@ -303,60 +303,49 @@
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/cadastro">Cadastro com SSO no Keycloak</a></h3>
                     <p>
-                        Sucessor do sistema legado, autenticado só pelo Keycloak via BFF: o navegador nunca recebe token
-                        (sessão no servidor, PKCE e PAR) e os usuários do legado migram no primeiro login, com a mesma senha. Inclui a pesquisa em logs por token, liberada só
-                        com role, OTP recente e trilha de auditoria. Também faz a importação em lote de usuários por CSV: antivírus, confirmação em duas etapas, uma mensagem por pessoa no RabbitMQ (outbox, retry e DLQ), criação no Keycloak sem senha e com e-mail de ativação, dados pessoais cifrados e apagados ao fim e relatório por linha, validada de ponta a ponta com 5.000 linhas.
+                        Sistema de cadastro de usuários que substitui o anterior e usa login único (SSO) feito pelo Keycloak, software que controla quem entra e com qual permissão. A segurança fica no servidor: o navegador nunca recebe a chave de acesso (token), e PKCE e PAR são camadas extras de proteção no login. Quem já tinha conta no sistema antigo migra no primeiro acesso, com a mesma senha. O projeto também importa usuários em lote por planilha CSV: o arquivo passa por antivírus, exige confirmação em duas etapas e cada pessoa vira uma mensagem numa fila (RabbitMQ), com nova tentativa automática e uma fila de falhas (DLQ) para o que não deu certo. Cada usuário criado recebe um e-mail para definir a senha, os dados pessoais são cifrados e apagados ao fim, e sai um relatório linha a linha. Esse fluxo foi validado de ponta a ponta com 5.000 linhas. Há ainda a pesquisa em logs (os registros de funcionamento do sistema), liberada só com a permissão certa e um código temporário recente (OTP), e que fica registrada em auditoria.
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>.NET 10</li><li>Angular 22</li><li>Keycloak</li><li>OIDC</li><li>RabbitMQ</li><li>SQL Server</li><li>Playwright</li></ul>
                 </li>
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/Keycloak">Keycloak com extensões em Java</a></h3>
                     <p>
-                        Servidor de identidade reproduzível em Docker: migração sob demanda dos usuários do legado (Authenticator SPI
-                        que valida a senha no legado por TLS e HMAC e cria o usuário sem pedir reset), OTP obrigatório para
-                        administradores, login com Google apenas para contas já existentes, claim com a origem da conta, auditoria de login sem dados pessoais enviada ao Graylog com fallback local, tema de login
-                        próprio e realm endurecido com o client do cadastro.
+                        Servidor de identidade, que cuida do login e sustenta o SSO, montado para subir igual em qualquer máquina com Docker. A extensão em Java (um Authenticator SPI, plugin que personaliza o login) faz a migração sob demanda dos usuários do sistema antigo: na primeira entrada de cada pessoa, confere a senha no sistema antigo por uma conexão segura (TLS e HMAC) e cria a conta sem pedir que ela troque a senha. Também exige um segundo fator (OTP) dos administradores, aceita login com Google só para contas que já existem e registra a origem de cada conta. A auditoria dos logins não guarda dados pessoais e é enviada ao Graylog, com cópia local se ele estiver fora do ar. Inclui tema de login próprio e configuração reforçada de segurança (realm endurecido).
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>Java</li><li>Keycloak SPI</li><li>HMAC</li><li>Bootstrap 5</li><li>Docker</li><li>Trivy</li></ul>
                 </li>
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/legado-cadastro-usuarios">Cadastro de usuários legado</a></h3>
                     <p>
-                        Sistema completo em Clean Architecture com login próprio e hash PBKDF2 importável, a origem dos usuários
-                        migrados para o Keycloak. Testes de arquitetura, integração e E2E com acessibilidade.
+                        Sistema completo de cadastro de usuários, com telas, API e banco de dados, e login próprio. É a origem dos usuários que foram migrados para o Keycloak. Está organizado em Clean Architecture, com o código separado em camadas para ficar mais fácil de manter e testar, e guarda as senhas com PBKDF2, um método padrão de proteção, num formato que o Keycloak consegue importar. Tem testes de arquitetura, de integração e de ponta a ponta, incluindo acessibilidade.
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>.NET 10</li><li>Angular 22</li><li>SQL Server</li><li>EF Core</li></ul>
                 </li>
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/graylog">Logs centralizados</a></h3>
                     <p>
-                        Graylog provisionado como código: entradas GELF, retenção, mascaramento e pseudonimização por HMAC dos dados pessoais (LGPD), que permite
-                        pesquisar um titular pelo token sem expor o valor, além de streams e alertas do legado, do Keycloak, do cadastro e da migração de identidade.
+                        Um lugar único para onde os sistemas enviam seus registros de funcionamento (logs), montado como código com o Graylog. Define por quanto tempo guardar, mascara dados pessoais e os troca por um código (pseudonimização com HMAC), por conta da LGPD, o que permite pesquisar o histórico de uma pessoa pelo código dela sem expor o dado. Tem filtros (streams) e alertas separados para o legado, o Keycloak, o cadastro e a migração de identidade.
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>Graylog</li><li>OpenSearch</li><li>MongoDB</li><li>Docker</li></ul>
                 </li>
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/workspace-grafana">Painéis e alertas</a></h3>
                     <p>
-                        Grafana OSS com login único pelo Keycloak e dashboards, alertas e health check como código, lendo os logs
-                        do Graylog por um proxy somente leitura do OpenSearch. Inclui o painel da fila de importação em lote e o alerta de mensagens paradas.
+                        Painéis (dashboards) e alertas no Grafana que mostram a saúde dos sistemas a partir dos logs do Graylog, lidos por um canal somente leitura (proxy do OpenSearch). O login usa o mesmo SSO do Keycloak, e os painéis, os alertas e a verificação de saúde (health check) também são código. Inclui o painel da fila de importação em lote e um alerta para mensagens paradas.
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>Grafana</li><li>Prometheus</li><li>OpenSearch</li><li>Docker</li></ul>
                 </li>
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/rabbitmq">Mensageria</a></h3>
                     <p>
-                        RabbitMQ 4.3 em Docker com a topologia como código (filas quorum com DLQ), usuário guest removido e
-                        permissões mínimas por aplicação, TLS opcional, métricas para o Prometheus e logs com fallback local
-                        enviados ao Graylog. Traz a topologia da importação em lote de usuários: exchanges, fila com retry por TTL e DLQ, e um usuário só com as permissões do Cadastro.
+                        O RabbitMQ é a fila de mensagens por onde os sistemas conversam sem esperar um pelo outro; aqui ele roda em Docker, com toda a configuração escrita como código: filas do tipo quorum e uma fila para mensagens com falha (DLQ). O usuário padrão (guest) foi removido e cada aplicação tem só as permissões de que precisa. Há TLS (conexão criptografada) opcional, métricas para o Prometheus e logs enviados ao Graylog, com cópia local. Traz a configuração da importação em lote de usuários: exchanges, que direcionam as mensagens, fila com nova tentativa automática depois de um tempo (retry por TTL) e DLQ, e um usuário com acesso só ao que o Cadastro precisa.
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>RabbitMQ</li><li>Docker</li><li>Prometheus</li><li>Fluent Bit</li></ul>
                 </li>
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/sonarqube">Qualidade de código</a></h3>
                     <p>
-                        SonarQube provisionado em Docker com o Quality Gate como código: nenhuma issue nova e cobertura
-                        mínima de 80% em todo código novo, aplicado ao cadastro, ao legado, ao Keycloak e aos dois sites.
+                        SonarQube é uma ferramenta que analisa o código e aponta falhas. Aqui ele roda em Docker, com as regras de aprovação (Quality Gate) escritas como código: nenhuma issue (problema apontado) nova e cobertura mínima de 80% por testes em todo código novo. As mesmas regras valem para o cadastro, o legado, o Keycloak e os dois sites.
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>SonarQube</li><li>PostgreSQL</li><li>Docker</li></ul>
                 </li>

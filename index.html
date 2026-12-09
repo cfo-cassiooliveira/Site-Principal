@@ -303,7 +303,7 @@
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/cadastro">Cadastro com SSO no Keycloak</a></h3>
                     <p>
-                        Sistema de cadastro de usuários que substitui o anterior e usa login único (SSO) feito pelo Keycloak, software que controla quem entra e com qual permissão. A segurança fica no servidor: o navegador nunca recebe a chave de acesso (token), e PKCE e PAR são camadas extras de proteção no login. Quem já tinha conta no sistema antigo migra no primeiro acesso, com a mesma senha. O projeto também importa usuários em lote por planilha CSV: o arquivo passa por antivírus, exige confirmação em duas etapas e cada pessoa vira uma mensagem numa fila (RabbitMQ), com nova tentativa automática e uma fila de falhas (DLQ) para o que não deu certo. Cada usuário criado recebe um e-mail para definir a senha, os dados pessoais são cifrados e apagados ao fim, e sai um relatório linha a linha. Esse fluxo foi validado de ponta a ponta com 5.000 linhas. Há ainda a pesquisa em logs (os registros de funcionamento do sistema), liberada só com a permissão certa e um código temporário recente (OTP), e que fica registrada em auditoria.
+                        Sistema de cadastro de usuários que substitui o anterior e usa login único (SSO) feito pelo Keycloak, software que controla quem entra e com qual permissão. A segurança fica no servidor: o navegador nunca recebe a chave de acesso (token), e PKCE e PAR são camadas extras de proteção no login. Quem já tinha conta no sistema antigo migra no primeiro acesso, com a mesma senha. O projeto também importa usuários em lote por planilha CSV: o arquivo passa por antivírus, exige confirmação em duas etapas e cada pessoa vira uma mensagem numa fila (RabbitMQ), com nova tentativa automática e uma fila de falhas (DLQ) para o que não deu certo. Cada usuário criado recebe um e-mail para definir a senha, os dados pessoais são cifrados e apagados ao fim, e sai um relatório linha a linha. Esse fluxo foi validado de ponta a ponta com 5.000 linhas, e o teste também confere que nenhum dado pessoal aparece nos registros do sistema. Há ainda a pesquisa em logs (os registros de funcionamento do sistema), liberada só com a permissão certa e um código temporário recente (OTP), e que fica registrada em auditoria. Nos testes automáticos, o Testcontainers liga, só durante a execução, um banco SQL Server, uma fila RabbitMQ, um antivírus ClamAV e um Keycloak de verdade, e o Playwright, um robô, abre o sistema em celular, tablet e computador, com verificação de acessibilidade (axe). A cada alteração enviada ao repositório, uma esteira automática (CI) procura senhas esquecidas (gitleaks) e falhas de segurança conhecidas em bibliotecas e imagens Docker (Trivy), compila o projeto sem tolerar avisos e confere a formatação e os testes.
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>.NET 10</li><li>Angular 22</li><li>Keycloak</li><li>OIDC</li><li>RabbitMQ</li><li>SQL Server</li><li>Playwright</li></ul>
                 </li>
@@ -324,7 +324,7 @@
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/graylog">Logs centralizados</a></h3>
                     <p>
-                        Um lugar único para onde os sistemas enviam seus registros de funcionamento (logs), montado como código com o Graylog. Define por quanto tempo guardar, mascara dados pessoais e os troca por um código (pseudonimização com HMAC), por conta da LGPD, o que permite pesquisar o histórico de uma pessoa pelo código dela sem expor o dado. Tem filtros (streams) e alertas separados para o legado, o Keycloak, o cadastro e a migração de identidade.
+                        Um lugar único para onde os sistemas enviam seus registros de funcionamento (logs), montado como código com o Graylog. Define por quanto tempo guardar, mascara dados pessoais (CPF, e-mail e telefone, entre outros) e os troca por um código (pseudonimização com HMAC), por conta da LGPD, o que permite pesquisar o histórico de uma pessoa pelo código dela sem expor o dado. Tem filtros (streams) e alertas separados para o legado, o Keycloak, o cadastro e a migração de identidade.
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>Graylog</li><li>OpenSearch</li><li>MongoDB</li><li>Docker</li></ul>
                 </li>
@@ -345,7 +345,7 @@
                 <li class="project">
                     <h3><a href="https://github.com/cfo-cassiooliveira/sonarqube">Qualidade de código</a></h3>
                     <p>
-                        SonarQube é uma ferramenta que analisa o código e aponta falhas. Aqui ele roda em Docker, com as regras de aprovação (Quality Gate) escritas como código: nenhuma issue (problema apontado) nova e cobertura mínima de 80% por testes em todo código novo. As mesmas regras valem para o cadastro, o legado, o Keycloak e os dois sites.
+                        SonarQube é uma ferramenta que analisa o código e aponta falhas. Aqui ele roda em Docker, com as regras de aprovação (Quality Gate) escritas como código: nenhuma issue (problema apontado) nova, cobertura mínima de 80% por testes, no máximo 3% de código repetido e todos os pontos sensíveis de segurança (hotspots) revisados, sempre sobre o código novo. As mesmas regras valem para o cadastro, o legado, o Keycloak e os dois sites.
                     </p>
                     <ul class="tags" aria-label="Tecnologias"><li>SonarQube</li><li>PostgreSQL</li><li>Docker</li></ul>
                 </li>
@@ -419,28 +419,28 @@
                 <li class="practice">
                     <p class="practice-label">Qualidade</p>
                     <h3>Regras de qualidade para todo código novo</h3>
-                    <p>Uso o SonarQube, uma ferramenta que lê o código e aponta falhas, trechos repetidos e riscos de segurança. Ele aplica regras que todo código novo precisa cumprir (o chamado Quality Gate): nenhum problema apontado, pelo menos 80% do código coberto por testes automáticos, no máximo 3% de repetição e todos os pontos sensíveis de segurança revisados. As regras estão escritas em código no repositório, abertas para qualquer pessoa conferir.</p>
+                    <p>O SonarQube, ferramenta que analisa o código, só aprova código novo com pelo menos 80% de cobertura por testes e sem problemas apontados. As regras estão escritas em código no repositório.</p>
                     <p class="practice-tools">SonarQube&nbsp;· Quality Gate</p>
                     <a class="practice-link" href="https://github.com/cfo-cassiooliveira/sonarqube/blob/HEAD/provisioning/provision.sh">Ver as regras no repositório<span aria-hidden="true"> →</span></a>
                 </li>
                 <li class="practice">
                     <p class="practice-label">Testes</p>
                     <h3>Testes que simulam o uso real</h3>
-                    <p>Os testes simulam o uso real do sistema. O Testcontainers liga, só durante o teste, um banco de dados SQL Server, uma fila de mensagens RabbitMQ, um antivírus ClamAV e um servidor de login Keycloak de verdade. O Playwright é um robô que abre o sistema em celular, tablet e computador, e o axe confere a acessibilidade. Um dos testes importa 5.000 usuários de uma vez e confere que nenhum dado pessoal aparece nos registros do sistema.</p>
+                    <p>Os testes usam banco de dados, fila de mensagens, antivírus e login reais, e um robô abre o sistema em celular, tablet e computador. Um deles importa 5.000 usuários e confere que nenhum dado pessoal vai parar nos registros do sistema.</p>
                     <p class="practice-tools">Testcontainers&nbsp;· SQL Server&nbsp;· RabbitMQ&nbsp;· ClamAV&nbsp;· Keycloak&nbsp;· Playwright&nbsp;· axe</p>
                     <a class="practice-link" href="https://github.com/cfo-cassiooliveira/cadastro/tree/HEAD/e2e">Ver os testes de ponta a ponta<span aria-hidden="true"> →</span></a>
                 </li>
                 <li class="practice">
                     <p class="practice-label">Esteira</p>
                     <h3>Verificações automáticas a cada alteração</h3>
-                    <p>Cada alteração enviada ao repositório passa por uma esteira de verificações automáticas, o chamado CI. O gitleaks procura senhas e chaves esquecidas no código, o Trivy procura falhas de segurança já conhecidas em bibliotecas e imagens Docker, e a compilação trata qualquer aviso como erro. Também são conferidos o padrão de formatação e os testes, sem depender de alguém lembrar de rodar.</p>
+                    <p>Toda alteração enviada ao repositório passa por uma esteira automática (CI) que procura senhas esquecidas e falhas de segurança conhecidas, compila sem tolerar avisos e roda os testes.</p>
                     <p class="practice-tools">GitHub Actions&nbsp;· gitleaks&nbsp;· Trivy&nbsp;· .NET&nbsp;· Angular</p>
                     <a class="practice-link" href="https://github.com/cfo-cassiooliveira/cadastro/blob/HEAD/.github/workflows/ci.yml">Ver o pipeline<span aria-hidden="true"> →</span></a>
                 </li>
                 <li class="practice">
                     <p class="practice-label">Observabilidade</p>
                     <h3>Registros do sistema sem dados pessoais</h3>
-                    <p>Os sistemas enviam seus registros de funcionamento (logs) para um lugar central, o Graylog, com alertas, e o Grafana mostra painéis com esses mesmos dados. Por conta da LGPD, dados pessoais como CPF, e-mail e telefone são protegidos antes de serem gravados: ficam mascarados ou trocados por um código (pseudonimização com HMAC). Mesmo assim dá para investigar o caso de uma pessoa específica pelo código dela, sem expor o dado.</p>
+                    <p>Os registros de funcionamento (logs) ficam num lugar central, com alertas e painéis. Dados pessoais, como CPF e e-mail, são protegidos antes de serem gravados, por conta da LGPD, e ainda dá para investigar o caso de uma pessoa específica.</p>
                     <p class="practice-tools">Graylog&nbsp;· Grafana&nbsp;· OpenSearch&nbsp;· HMAC</p>
                     <a class="practice-link" href="https://github.com/cfo-cassiooliveira/graylog">Ver a configuração<span aria-hidden="true"> →</span></a>
                 </li>

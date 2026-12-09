@@ -65,7 +65,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Dados estruturados: ProfilePage + Person (perfil no Google), WebSite e FAQPage (o mesmo texto da seção de perguntas) -->
+    <!-- Dados estruturados: ProfilePage + Person (perfil no Google), e WebSite -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -123,18 +123,6 @@
             "https://www.tiktok.com/@cfo.cassiooliveira",
             "https://info.cassiofernandooliveira.com.br/"
           ]
-        },
-        {
-          "@type": "FAQPage",
-          "@id": "https://cassiofernandooliveira.com.br/#faq",
-          "inLanguage": "pt-BR",
-          "mainEntity": [
-            {"@type": "Question", "name": "Quem é Cássio Fernando de Oliveira?", "acceptedAnswer": {"@type": "Answer", "text": "Desenvolvedor full stack em Ribeirão Preto-SP, com mais de 8 anos em C#/.NET e Angular, SQL Server e Oracle. No projeto mais recente implantou SSO com Keycloak em microsserviços com RabbitMQ, incluindo um SPI em Java que migra usuários do sistema legado sem pedir nova senha."}},
-            {"@type": "Question", "name": "Ele está disponível para novas oportunidades?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Busca vaga de desenvolvedor full stack .NET + Angular, nível pleno, remoto em qualquer lugar do Brasil ou híbrido na região de Ribeirão Preto-SP, em regime CLT ou PJ."}},
-            {"@type": "Question", "name": "Qual é a stack principal?", "acceptedAnswer": {"@type": "Answer", "text": "Back-end em C#/.NET (Web API, Entity Framework), front-end em Angular e TypeScript, bancos SQL Server e Oracle, mensageria com RabbitMQ, identidade com Keycloak (OIDC/SSO), Docker, Kubernetes na AWS, Jenkins, Graylog e Grafana."}},
-            {"@type": "Question", "name": "Onde ver o código dele?", "acceptedAnswer": {"@type": "Answer", "text": "Os projetos estão em código aberto no GitHub (github.com/cfo-cassiooliveira): cadastro com SSO via BFF, extensões Java do Keycloak, legado em Clean Architecture, Graylog, Grafana, RabbitMQ e SonarQube como código."}},
-            {"@type": "Question", "name": "Como entrar em contato?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo e-mail cassio.fernando@live.com, pelo LinkedIn (linkedin.com/in/cassiofernandooliveira) ou pelo WhatsApp publicado na página de links info.cassiofernandooliveira.com.br."}}
-          ]
         }
       ]
     }
@@ -152,7 +140,7 @@
                 <a href="#projetos">Projetos</a>
                 <a href="#stack">Stack</a>
                 <a href="#formacao">Formação</a>
-                <a href="#faq">Perguntas frequentes</a>
+                <a href="#metodo">Como eu trabalho</a>
                 <a href="#contato">Contato</a>
                 <a class="nav-cta" href="curriculo/Cassio_Fernando_de_Oliveira_Curriculo.pdf" download>Currículo PDF</a>
             </nav>
@@ -435,30 +423,35 @@
             </dl>
         </section>
 
-        <section id="faq" class="wrap section" aria-labelledby="faq-titulo">
-            <h2 id="faq-titulo">Perguntas frequentes</h2>
-            <div class="faq">
-                <details>
-                    <summary><h3>Quem é Cássio Fernando de Oliveira?</h3></summary>
-                    <p>Desenvolvedor full stack em Ribeirão Preto-SP, com mais de 8 anos em C#/.NET e Angular, SQL Server e Oracle. No projeto mais recente implantou SSO com Keycloak em microsserviços com RabbitMQ, incluindo um SPI em Java que migra usuários do sistema legado sem pedir nova senha.</p>
-                </details>
-                <details>
-                    <summary><h3>Ele está disponível para novas oportunidades?</h3></summary>
-                    <p>Sim. Busca vaga de desenvolvedor full stack .NET + Angular, nível pleno, remoto em qualquer lugar do Brasil ou híbrido na região de Ribeirão Preto-SP, em regime CLT ou PJ.</p>
-                </details>
-                <details>
-                    <summary><h3>Qual é a stack principal?</h3></summary>
-                    <p>Back-end em C#/.NET (Web API, Entity Framework), front-end em Angular e TypeScript, bancos SQL Server e Oracle, mensageria com RabbitMQ, identidade com Keycloak (OIDC/SSO), Docker, Kubernetes na AWS, Jenkins, Graylog e Grafana.</p>
-                </details>
-                <details>
-                    <summary><h3>Onde ver o código dele?</h3></summary>
-                    <p>Os projetos estão em código aberto no GitHub (github.com/cfo-cassiooliveira): cadastro com SSO via BFF, extensões Java do Keycloak, legado em Clean Architecture, Graylog, Grafana, RabbitMQ e SonarQube como código.</p>
-                </details>
-                <details>
-                    <summary><h3>Como entrar em contato?</h3></summary>
-                    <p>Pelo e-mail cassio.fernando@live.com, pelo LinkedIn (linkedin.com/in/cassiofernandooliveira) ou pelo WhatsApp publicado na página de links info.cassiofernandooliveira.com.br.</p>
-                </details>
-            </div>
+        <section id="metodo" class="wrap section" aria-labelledby="metodo-titulo">
+            <h2 id="metodo-titulo">Como eu trabalho</h2>
+            <p class="section-lead">Quatro hábitos que dá para conferir no código público, não só no currículo.</p>
+            <ul class="practices">
+                <li class="practice">
+                    <p class="practice-label">Qualidade</p>
+                    <h3>Quality Gate versionado</h3>
+                    <p>Código novo precisa de 0 issues, cobertura de pelo menos 80%, duplicação de até 3% e todos os hotspots de segurança revisados. O critério fica no repositório e ajustes manuais feitos na interface do SonarQube são desfeitos no provisionamento.</p>
+                    <a class="practice-link" href="https://github.com/cfo-cassiooliveira/sonarqube/blob/HEAD/provisioning/provision.sh">Ver o critério no repositório<span aria-hidden="true"> →</span></a>
+                </li>
+                <li class="practice">
+                    <p class="practice-label">Testes</p>
+                    <h3>Testes que sobem a infraestrutura de verdade</h3>
+                    <p>Integração com Testcontainers (SQL Server, RabbitMQ e ClamAV) e com um Keycloak real, Playwright com axe em 3 dispositivos e um teste de ponta a ponta da importação com 5.000 linhas, que também varre os logs atrás de dados pessoais.</p>
+                    <a class="practice-link" href="https://github.com/cfo-cassiooliveira/cadastro/tree/HEAD/e2e">Ver os testes de ponta a ponta<span aria-hidden="true"> →</span></a>
+                </li>
+                <li class="practice">
+                    <p class="practice-label">Esteira</p>
+                    <h3>Pipeline em cada push e pull request</h3>
+                    <p>Varredura de segredos com gitleaks, Trivy em dependências e imagens, build com warnings tratados como erro, verificação de formatação, testes, lint e auditoria de pacotes.</p>
+                    <a class="practice-link" href="https://github.com/cfo-cassiooliveira/cadastro/blob/HEAD/.github/workflows/ci.yml">Ver o pipeline<span aria-hidden="true"> →</span></a>
+                </li>
+                <li class="practice">
+                    <p class="practice-label">Observabilidade</p>
+                    <h3>Logs sem dado pessoal</h3>
+                    <p>Graylog provisionado como código, com streams e alertas versionados, e Grafana lendo os mesmos logs. Os dados pessoais saem pseudonimizados na origem e ainda são mascarados na gravação, para investigar um titular sem guardar o dado em claro.</p>
+                    <a class="practice-link" href="https://github.com/cfo-cassiooliveira/graylog">Ver a configuração<span aria-hidden="true"> →</span></a>
+                </li>
+            </ul>
         </section>
 
         <section id="contato" class="wrap section">

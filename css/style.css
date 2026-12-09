@@ -372,60 +372,65 @@ h2 {
     letter-spacing: -0.015em;
 }
 
-/* Perguntas frequentes: acordeão. A pergunta abre e fecha a resposta; o texto
-   continua no HTML (e no FAQPage), então segue visível para os buscadores. */
-.faq {
-    max-width: 68ch;
-    border-top: 1px solid var(--line);
+/* Como eu trabalho: cartões com a prova (link para o repositório) de cada prática. */
+.section-lead {
+    max-width: 40rem;
+    margin: -1rem 0 2rem;
+    color: var(--muted);
 }
 
-.faq details {
-    border-bottom: 1px solid var(--line);
-}
-
-.faq summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.practices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-    padding: 1rem 0;
-    cursor: pointer;
     list-style: none;
-}
-
-.faq summary::-webkit-details-marker {
-    display: none;
-}
-
-.faq summary::after {
-    content: "+";
-    flex-shrink: 0;
-    font-size: 1.4rem;
-    line-height: 1;
-    transition: transform 0.2s ease;
-}
-
-.faq details[open] summary::after {
-    transform: rotate(45deg);
-}
-
-.faq summary:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-}
-
-.faq h3 {
     margin: 0;
-    font-size: 1.1rem;
+    padding: 0;
+}
+
+.practice {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.15s ease;
+}
+
+.practice:hover,
+.practice:focus-within {
+    border-color: var(--accent);
+}
+
+.practice-label {
+    margin: 0 0 0.5rem;
+    color: var(--water);
+    font-family: var(--font-code);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.practice h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.15rem;
     line-height: 1.4;
 }
 
-.faq details p {
+.practice p:not(.practice-label) {
     margin: 0 0 1.25rem;
+    color: var(--muted);
+}
+
+.practice-link {
+    margin-top: auto;
+    font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .faq summary::after {
+    .practice {
         transition: none;
     }
 }
@@ -772,6 +777,12 @@ dd {
 
     .project h3 {
         grid-row: auto;
+    }
+}
+
+@media (max-width: 760px) {
+    .practices {
+        grid-template-columns: 1fr;
     }
 }
 

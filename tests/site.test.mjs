@@ -125,7 +125,7 @@ describe('section tracking', () => {
 
   it('domContentLoaded_ObservesEverySectionLinkedInMenu', () => {
     expect(observer.observed.map((section) => section.id)).toEqual(
-      ['experiencia', 'projetos', 'stack', 'formacao', 'faq', 'contato'],
+      ['experiencia', 'projetos', 'stack', 'formacao', 'metodo', 'contato'],
     );
   });
 
@@ -184,30 +184,6 @@ describe('seo', () => {
     ]));
   });
 
-  // O Google exige que o FAQPage reproduza o texto visível na página.
-  it('faqStructuredData_MatchesVisibleFaqSection', () => {
-    const jsonLd = JSON.parse(head.querySelector('script[type="application/ld+json"]').textContent);
-    const faq = jsonLd['@graph'].find((node) => node['@type'] === 'FAQPage');
-    const questions = [...head.querySelectorAll('#faq h3')].map((h3) => h3.textContent.trim());
-    const answers = [...head.querySelectorAll('#faq details > p')].map((p) => p.textContent.trim());
-
-    expect(questions.length).toBeGreaterThan(0);
-    expect(faq.mainEntity.map((q) => q.name)).toEqual(questions);
-    expect(faq.mainEntity.map((q) => q.acceptedAnswer.text)).toEqual(answers);
-  });
-
-  // Acordeão: cada pergunta é um <details> fechado; a resposta só aparece ao clicar.
-  it('faqSection_RendersEachQuestionAsClosedAccordion', () => {
-    const items = [...head.querySelectorAll('#faq .faq > details')];
-
-    expect(items.length).toBe(5);
-    for (const item of items) {
-      expect(item.hasAttribute('open')).toBe(false);
-      expect(item.querySelector(':scope > summary > h3')).not.toBeNull();
-      expect(item.querySelector(':scope > p')).not.toBeNull();
-    }
-  });
-
   it('sitemap_ListsHomeWithCurrentLastmod', () => {
     const sitemap = readFileSync(join(import.meta.dirname, '..', 'sitemap.xml'), 'utf-8');
     const jsonLd = JSON.parse(head.querySelector('script[type="application/ld+json"]').textContent);
@@ -245,6 +221,21 @@ describe('seo', () => {
     );
   });
 
+});
+
+describe('como eu trabalho', () => {
+  const page = new DOMParser().parseFromString(indexHtml, 'text/html');
+
+  // Cada prática precisa apontar para a prova no GitHub, senão vira adjetivo solto.
+  it('everyPractice_LinksToGitHubRepositoryOfOwner', () => {
+    const cards = [...page.querySelectorAll('#metodo .practice')];
+
+    expect(cards.length).toBeGreaterThanOrEqual(3);
+    for (const card of cards) {
+      expect(card.querySelector('h3')).not.toBeNull();
+      expect(card.querySelector('a.practice-link').href).toMatch(/^https:\/\/github\.com\/cfo-cassiooliveira\//);
+    }
+  });
 });
 
 describe('privacy and security', () => {
